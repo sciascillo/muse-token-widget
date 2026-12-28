@@ -27,11 +27,16 @@
 <body>
 <main class="card">
   <h1>💊 Muse Token Widget</h1>
-  <p>Controlla la <strong>percentuale di utilizzo dei token gratuiti</strong> del tuo Muse, con barra animata, percentuale rimasta e conto alla rovescia al reset settimanale. La pagina nel tuo Muse si aggiorna da sola.</p>
+  <p>Controlla la <strong>percentuale di utilizzo dei token gratuiti</strong> del tuo Muse, con barra animata, percentuale rimasta, token aggiuntivi (percentuale utilizzata e rimanenti) e conto alla rovescia al reset settimanale. La pagina nel tuo Muse si aggiorna da sola.</p>
 
   <div class="pct">65%</div>
   <div class="bar"><div class="fill"></div></div>
   <div class="row"><span>🟢 <strong>35%</strong> rimasto (esempio)</span><span>Reset settimanale</span></div>
+  <div style="margin-top:22px;background:#1a0f33;border:1px solid #4c2a85;border-radius:16px;padding:16px">
+    <div style="font-weight:800">✨ Token aggiuntivi</div>
+    <div class="bar" style="margin:12px 0 8px"><div class="fill" style="width:0%"></div></div>
+    <div class="row"><span><strong>0%</strong> utilizzati (esempio)</span><span><strong>1 mld</strong> rimanenti</span></div>
+  </div>
 
   <button class="btn" id="install">⚡ Installa nel mio Muse con un click</button>
   <div id="done">✅ Prompt di installazione copiato! Ora apri il tuo Muse, incollalo in chat e invia: il tuo Muse creerà la pagina dei token e la aggiornerà automaticamente. <a href="https://muse.ai" target="_blank" rel="noopener">Apri muse.ai →</a></div>
@@ -40,7 +45,7 @@
   <p class="note">Progetto fan-made, gratuito, senza affiliazione con Meta. Codice: <a href="https://github.com/sciascillo/muse-token-widget">github.com/sciascillo/muse-token-widget</a></p>
 </main>
 <script>
-const PROMPT = `Installa nel mio Muse il "Muse Token Widget" da https://github.com/sciascillo/muse-token-widget seguendo INSTALL.md: creami una pagina (space) accattivante che mostra la percentuale di utilizzo del mio limite settimanale gratuito, la percentuale rimasta, la data/ora di reset e un conto alla rovescia in diretta fino al reset. La pagina deve aggiornarsi da sola ogni 30 minuti con il dato reale del mio utilizzo (percentuale sul limite, non numero esatto di token). Mettila nella barra laterale e dimmi quando è pronta.`;
+const PROMPT = `Installa nel mio Muse il "Muse Token Widget" da https://github.com/sciascillo/muse-token-widget seguendo INSTALL.md: creami una pagina (space) accattivante che mostra la percentuale di utilizzo del mio limite settimanale gratuito, la percentuale rimasta, i token aggiuntivi (percentuale utilizzata e token rimanenti, se presenti), la data/ora di reset e un conto alla rovescia in diretta fino al reset. La pagina deve aggiornarsi da sola ogni 30 minuti con il dato reale del mio utilizzo (percentuale sul limite, non numero esatto di token). Mettila nella barra laterale e dimmi quando è pronta.`;
 document.getElementById('install').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(PROMPT); }
   catch(e){

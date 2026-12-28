@@ -1,6 +1,6 @@
 # 💊 Muse Token Widget
 
-Widget/pagina per controllare la **percentuale di utilizzo dei token gratuiti** di [Muse](https://muse.ai), direttamente dentro il proprio Muse: barra animata, percentuale rimasta, data di reset e conto alla rovescia in diretta. La pagina si aggiorna da sola ogni 30 minuti.
+Widget/pagina per controllare la **percentuale di utilizzo dei token gratuiti** di [Muse](https://muse.ai), direttamente dentro il proprio Muse: barra animata, percentuale rimasta, token aggiuntivi (percentuale utilizzata e rimanenti), data di reset e conto alla rovescia in diretta. La pagina si aggiorna da sola ogni 30 minuti.
 
 ## ⚡ Installa nel tuo Muse con un click
 
@@ -14,5 +14,5 @@ Muse non espone (per ora) un meccanismo per installare space/widget da GitHub co
 
 ## Note
 
-- Muse riporta l'utilizzo come **percentuale del limite** settimanale, non come numero esatto di token.
+- Muse riporta l'utilizzo come **percentuale del limite** settimanale, non come numero esatto di token. I **token aggiuntivi**, se presenti, sono mostrati con percentuale utilizzata e rimanenti.
 - Progetto fan-made, gratuito, senza affiliazione con Meta.
