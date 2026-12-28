@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Token Widget — percentuale token gratuiti in Muse</title>
+<meta name="description" content="Widget/pagina per controllare la percentuale di utilizzo dei token gratuiti di Muse, con installazione nel proprio Muse con un click.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f0a1e;color:#f5f0ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{max-width:560px;width:100%;background:linear-gradient(150deg,#1d1438,#2a1245);border:1px solid #4c2a85;border-radius:24px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  h1{margin:0 0 8px;font-size:30px}
+  p{color:#cdbcf5;line-height:1.55}
+  .pct{font-size:72px;font-weight:900;line-height:1;background:linear-gradient(90deg,#a78bfa,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bar{height:20px;border-radius:999px;background:#241547;border:1px solid #4c2a85;overflow:hidden;margin:18px 0 8px}
+  .fill{height:100%;width:65%;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);position:relative;overflow:hidden}
+  .fill::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.4s infinite}
+  @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+  .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#cdbcf5}
+  .btn{display:block;width:100%;margin-top:26px;padding:16px;border:0;border-radius:16px;font-size:18px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777)}
+  .btn:hover{filter:brightness(1.12)}
+  .note{font-size:13px;color:#9d8ac7;margin-top:14px}
+  #done{display:none;margin-top:14px;background:#123524;border:1px solid #22c55e;color:#bbf7d0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  a{color:#f0abfc}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>💊 Muse Token Widget</h1>
+  <p>Controlla la <strong>percentuale di utilizzo dei token gratuiti</strong> del tuo Muse, con barra animata, percentuale rimasta e conto alla rovescia al reset settimanale. La pagina nel tuo Muse si aggiorna da sola.</p>
+
+  <div class="pct">65%</div>
+  <div class="bar"><div class="fill"></div></div>
+  <div class="row"><span>🟢 <strong>35%</strong> rimasto (esempio)</span><span>Reset settimanale</span></div>
+
+  <button class="btn" id="install">⚡ Installa nel mio Muse con un click</button>
+  <div id="done">✅ Prompt di installazione copiato! Ora apri il tuo Muse, incollalo in chat e invia: il tuo Muse creerà la pagina dei token e la aggiornerà automaticamente. <a href="https://muse.ai" target="_blank" rel="noopener">Apri muse.ai →</a></div>
+
+  <p class="note">Come funziona: Muse non espone un pulsante di installazione diretta da GitHub, quindi il click copia il prompt ufficiale di installazione (in <a href="INSTALL.md">INSTALL.md</a>) pronto da incollare nel tuo Muse. Muse riporta l'utilizzo come percentuale del limite, non come numero esatto di token.</p>
+  <p class="note">Progetto fan-made, gratuito, senza affiliazione con Meta. Codice: <a href="https://github.com/sciascillo/muse-token-widget">github.com/sciascillo/muse-token-widget</a></p>
+</main>
+<script>
+const PROMPT = `Installa nel mio Muse il "Muse Token Widget" da https://github.com/sciascillo/muse-token-widget seguendo INSTALL.md: creami una pagina (space) accattivante che mostra la percentuale di utilizzo del mio limite settimanale gratuito, la percentuale rimasta, la data/ora di reset e un conto alla rovescia in diretta fino al reset. La pagina deve aggiornarsi da sola ogni 30 minuti con il dato reale del mio utilizzo (percentuale sul limite, non numero esatto di token). Mettila nella barra laterale e dimmi quando è pronta.`;
+document.getElementById('install').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(PROMPT); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=PROMPT; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  document.getElementById('done').style.display='block';
+});
+</script>
+</body>
+</html>
